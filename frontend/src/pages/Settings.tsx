@@ -85,7 +85,7 @@ function PlanSettings({ workspaceId }: { workspaceId: string }) {
         </div>
 
         <div className="flex gap-4">
-          <Button variant="outline" className="flex-1" onClick={() => alert('Billing portal integration pending in next milestone.')}>
+          <Button variant="outline" className="flex-1" onClick={() => window.dispatchEvent(new CustomEvent('trigger_upgrade'))}>
             Upgrade Plan
           </Button>
           {subscription?.cancel_at_period_end ? (

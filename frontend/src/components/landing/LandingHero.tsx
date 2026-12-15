@@ -15,13 +15,13 @@ export function LandingHero() {
           The Autonomous Business Platform
         </div>
         
-        <h1 className="text-[56px] md:text-[80px] font-extrabold tracking-tight text-[#111827] tracking-tight mb-8 leading-[1.1]">
+        <h1 className="text-[clamp(32px,8.4vw,56px)] md:text-[80px] font-extrabold tracking-tight text-[#111827] mb-5 md:mb-8 leading-[1.1]">
           Run your business with an<br className="hidden md:block" />
           <em className="text-[#0057FF] not-italic"> Autonomous AI Workforce</em>
         </h1>
         
-        <p className="text-xl text-[#4B5563] mb-12 max-w-3xl mx-auto leading-relaxed">
-          ItWield is the enterprise platform that gives you a team of autonomous AI Executives (CEO, COO, CFO). Give them an objective, and they will coordinate workers, execute tasks, and scale your operations 24/7.
+        <p className="text-base sm:text-xl text-[#4B5563] mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed">
+          ItWield is the enterprise platform that gives you a team of autonomous AI executives — a CEO, COO, CTO, CFO and CMO. Give them an objective, and they will coordinate workers, execute tasks, and scale your operations 24/7.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

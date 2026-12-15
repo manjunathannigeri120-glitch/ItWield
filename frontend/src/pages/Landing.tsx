@@ -6,10 +6,17 @@ import { LandingCore } from '@/components/landing/LandingCore';
 import { LandingFeatures } from '@/components/landing/LandingFeatures';
 import { LandingTrust } from '@/components/landing/LandingTrust';
 import { LandingPricing } from '@/components/landing/LandingPricing';
+import { usePageMeta } from '@/hooks/usePageMeta';
 import { LandingFAQ } from '@/components/landing/LandingFAQ';
 
 export function Landing() {
   const location = useLocation();
+
+  usePageMeta({
+    path: '/',
+    title: 'ItWield — Run your business with an autonomous AI workforce',
+    description: 'Give ItWield an outcome. It plans the work, coordinates your AI executives and workers, executes authorized actions, verifies the result and keeps operating. Start free.',
+  });
   
   useEffect(() => {
     if (location.hash) {

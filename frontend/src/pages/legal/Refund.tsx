@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import { LogoIcon } from '@/components/ui/LogoIcon';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function Refund() {
+  usePageMeta({
+    path: '/refund',
+    title: 'Cancellation & Refund Policy — ItWield',
+    description: 'How to cancel an ItWield subscription yourself, when refunds apply and how to request one.',
+  });
+
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-2xl shadow-sm border border-slate-200 text-slate-700">

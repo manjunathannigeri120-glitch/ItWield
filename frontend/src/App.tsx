@@ -13,8 +13,6 @@ import { NotFound } from './pages/NotFound';
 import { FeedbackModal } from './components/FeedbackModal';
 import { Login } from '@/pages/Login';
 import { Landing } from '@/pages/Landing';
-import { PrivacyPolicy } from '@/pages/PrivacyPolicy';
-import { TermsOfService } from '@/pages/TermsOfService';
 import { Pricing } from '@/pages/Pricing';
 import Dashboard from '@/pages/Dashboard';
 import CTO from '@/pages/CTO';
@@ -175,11 +173,9 @@ function App() {
       <Router>
         <Routes>
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Login />} />
+          <Route path="/signup" element={<Login initialMode="signup" />} />
           <Route path="/" element={<Landing />} />
           <Route path="/pricing" element={<Pricing />} />
-          <Route path="/privacy" element={<PrivacyPolicy />} />
-          <Route path="/terms" element={<TermsOfService />} />
                     
           {/* V2 Onboarding: Protected by Auth, but explicitly bypasses WorkspaceGuard */}
           <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
@@ -207,13 +203,15 @@ function App() {
           
           {/* OAuth integrations do not render full layouts, but still require an operating workspace context */}
           <Route path="/settings/connections/callback" element={<ProtectedRoute><WorkspaceGuard><OAuthCallback /></WorkspaceGuard></ProtectedRoute>} />
-          {/* Catch-all 404 Route */}
-          <Route path="*" element={<NotFound />} />
           <Route path="/secure-admin-panel" element={<ProtectedRoute><DashboardLayout><GodMode /></DashboardLayout></ProtectedRoute>} />
-          <Route path="/secure admin panel" element={<ProtectedRoute><DashboardLayout><GodMode /></DashboardLayout></ProtectedRoute>} />
-        <Route path="/terms" element={<Terms />} />
+
+          {/* Legal: one route per document (pages/legal keeps the current, operative text) */}
+          <Route path="/terms" element={<Terms />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/refund" element={<Refund />} />
+
+          {/* Catch-all 404 Route */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <FeedbackModal />
         <CookieBanner />

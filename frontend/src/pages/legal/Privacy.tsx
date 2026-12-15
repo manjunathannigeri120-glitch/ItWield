@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import { LogoIcon } from '@/components/ui/LogoIcon';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function Privacy() {
+  usePageMeta({
+    path: '/privacy',
+    title: 'Privacy Policy — ItWield',
+    description: 'How ItWield collects, processes and protects account, company and AI context data, which processors we use, and how to export or delete your data.',
+  });
+
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-2xl shadow-sm border border-slate-200 text-slate-700">
@@ -23,7 +30,7 @@ export default function Privacy() {
           <section className="space-y-3">
             <h2 className="text-lg font-bold text-slate-900">1. Commitment to Privacy</h2>
             <p>
-              At <strong>ItWield</strong> ("we", "us", "our"), accessible via <a href="https://itwield.com" className="text-blue-600 underline">https://itwield.com</a>, the privacy and security of our users' personal and business data is paramount. This Privacy Policy explains our practices regarding data collection, processing, AI context boundaries, and user rights.
+              At <strong>ItWield</strong> ("we", "us", "our"), accessible via <a href="https://www.itwield.com" className="text-blue-600 underline">https://www.itwield.com</a>, the privacy and security of our users' personal and business data is paramount. This Privacy Policy explains our practices regarding data collection, processing, AI context boundaries, and user rights.
             </p>
           </section>
 
@@ -33,7 +40,7 @@ export default function Privacy() {
               <li><strong>Account Credentials:</strong> Email address, name, and profile information provided via Google OAuth or email signup.</li>
               <li><strong>Company & Business Context:</strong> Workspace configuration, company descriptions, target customer personas, business goals, and CRM records you choose to input into the platform.</li>
               <li><strong>Billing Information:</strong> Payment transactions are handled directly through our PCI-DSS compliant partner, <strong>Razorpay</strong>. We do not process or store sensitive payment card numbers on our infrastructure.</li>
-              <li><strong>Technical Usage & Analytics:</strong> Aggregated, anonymized telemetry, session duration, and device information via Google Analytics (GA4) to improve system stability.</li>
+              <li><strong>Technical Usage & Analytics:</strong> Aggregated, anonymized telemetry, session duration, and device information via Vercel Web Analytics and Apollo.io to improve system stability. Cookies for these are covered by our cookie notice, and you can clear your consent choice at any time by clearing this site's local storage.</li>
             </ul>
           </section>
 

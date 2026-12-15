@@ -36,6 +36,17 @@ describe('V3.8 Billing & Subscriptions Architecture', () => {
       const plan = PlanCatalog.getPlan('UNKNOWN_PLAN');
       expect(plan.id).toBe('SOLO_BUILDER');
     });
+
+    it('resolves the checkout short ids used by the upgrade flow', () => {
+      expect(PlanCatalog.getPlan('solo').id).toBe('SOLO_BUILDER');
+      expect(PlanCatalog.getPlan('professional').id).toBe('PROFESSIONAL');
+      expect(PlanCatalog.getPlan('business').id).toBe('BUSINESS');
+    });
+
+    it('matches the published tier limits', () => {
+      expect(PlanCatalog.getPlan('professional').entitlements.max_workers).toBe(25);
+      expect(PlanCatalog.getPlan('business').entitlements.max_workers).toBe(-1);
+    });
   });
 
   describe('4-8. Worker Limits & Plan Limits', () => {
