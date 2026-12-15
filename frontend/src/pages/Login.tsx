@@ -2,20 +2,20 @@ import { useState } from 'react';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader } from '@/components/ui/card';
 import { Navigate, Link } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { Loader2 } from 'lucide-react';
 import { LogoIcon } from '@/components/ui/LogoIcon';
 import { getDeviceId } from '@/lib/device';
 
-export function Login() {
+export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'signup' }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [isSignup, setIsSignup] = useState(false);
+  const [isSignup, setIsSignup] = useState(initialMode === 'signup');
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   
   // OTP Reset States
@@ -158,7 +158,7 @@ export function Login() {
       <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 px-4">
         <Card className="w-full max-w-md shadow-lg border-slate-200">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold">Enter Verification Code</CardTitle>
+            <h1 className="text-2xl font-bold">Enter Verification Code</h1>
             <CardDescription>We sent a 6-digit code to {email}</CardDescription>
           </CardHeader>
           <CardContent>
@@ -202,7 +202,7 @@ export function Login() {
       <div className="flex flex-col items-center justify-center min-h-screen bg-slate-50 px-4">
         <Card className="w-full max-w-md shadow-lg border-slate-200">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl font-bold">Reset Password</CardTitle>
+            <h1 className="text-2xl font-bold">Reset Password</h1>
             <CardDescription>Enter your email address to receive a recovery code.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -244,7 +244,9 @@ export function Login() {
       <Card className="w-full max-w-md shadow-xl border-slate-200 bg-white">
         <CardHeader className="text-center space-y-1 pb-4">
           <LogoIcon className="w-14 h-14 mx-auto mb-2 drop-shadow-md" />
-          <CardTitle className="text-2xl font-black text-slate-900 tracking-tight">ItWield</CardTitle>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+            ItWield <span className="sr-only">{isSignup ? '- create your account' : '- sign in'}</span>
+          </h1>
           <CardDescription className="text-slate-500 font-medium">
             {isSignup ? 'Create a new account to start building' : 'Sign in to access your AI Workspace'}
           </CardDescription>

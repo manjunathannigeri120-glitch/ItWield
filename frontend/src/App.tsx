@@ -173,7 +173,7 @@ function App() {
       <Router>
         <Routes>
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Login />} />
+          <Route path="/signup" element={<Login initialMode="signup" />} />
           <Route path="/" element={<Landing />} />
           <Route path="/pricing" element={<Pricing />} />
                     
