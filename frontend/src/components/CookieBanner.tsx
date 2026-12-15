@@ -1,19 +1,15 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Button } from './ui/button';
+import { getConsent, initAnalytics, setConsent, type ConsentChoice } from '@/lib/analytics';
 
 export function CookieBanner() {
-  const [isVisible, setIsVisible] = useState(false);
+  // Shown only until the visitor makes a choice; the choice is remembered.
+  const [isVisible, setIsVisible] = useState(() => !getConsent());
 
-  useEffect(() => {
-    const consent = localStorage.getItem('itwield_cookie_consent');
-    if (!consent) {
-      setIsVisible(true);
-    }
-  }, []);
-
-  const acceptCookies = () => {
-    localStorage.setItem('itwield_cookie_consent', 'true');
+  const choose = (choice: ConsentChoice) => {
+    setConsent(choice);
     setIsVisible(false);
+    if (choice === 'all') initAnalytics();
   };
 
   if (!isVisible) return null;
@@ -23,12 +19,19 @@ export function CookieBanner() {
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="text-sm text-slate-300">
           <p>
-            We use essential cookies to make our platform work and analytics cookies to help us improve it. 
-            By clicking "Accept", you agree to our use of cookies.
+            We use essential cookies to make our platform work and analytics cookies to help us improve it.
+            You can accept analytics cookies or keep essential cookies only.
           </p>
         </div>
         <div className="flex shrink-0 gap-2">
-          <Button variant="outline" className="text-slate-900 bg-white hover:bg-slate-100" onClick={acceptCookies}>
+          <Button
+            variant="outline"
+            className="text-slate-900 bg-transparent border-slate-600 text-slate-200 hover:bg-slate-800 hover:text-white"
+            onClick={() => choose('necessary')}
+          >
+            Necessary only
+          </Button>
+          <Button variant="outline" className="text-slate-900 bg-white hover:bg-slate-100" onClick={() => choose('all')}>
             Accept All
           </Button>
         </div>

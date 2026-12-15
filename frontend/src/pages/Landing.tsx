@@ -7,10 +7,14 @@ import { LandingFeatures } from '@/components/landing/LandingFeatures';
 import { LandingTrust } from '@/components/landing/LandingTrust';
 import { LandingPricing } from '@/components/landing/LandingPricing';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useJsonLd } from '@/hooks/useJsonLd';
+import { landingStructuredData } from '@/lib/structuredData';
 import { LandingFAQ } from '@/components/landing/LandingFAQ';
 
 export function Landing() {
   const location = useLocation();
+
+  useJsonLd(landingStructuredData());
 
   usePageMeta({
     path: '/',
@@ -18,20 +22,28 @@ export function Landing() {
     description: 'Give ItWield an outcome. It plans the work, coordinates your AI executives and workers, executes authorized actions, verifies the result and keeps operating. Start free.',
   });
   
+  // Section links from other pages arrive as "/#section". The landing page is
+  // still laying out at that moment, so the target can move underneath the
+  // smooth scroll — check where it ended up and snap if it fell short.
   useEffect(() => {
-    if (location.hash) {
-      requestAnimationFrame(() => {
-        setTimeout(() => {
-          const element = document.getElementById(location.hash.substring(1));
-          if (element) {
-            element.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start',
-            });
-          }
-        }, 100);
-      });
-    }
+    const id = location.hash.substring(1);
+    if (!id) return;
+
+    const scrollToSection = (behavior: ScrollBehavior) => {
+      const element = document.getElementById(id);
+      if (element) element.scrollIntoView({ behavior, block: 'start' });
+    };
+
+    const timers = [
+      window.setTimeout(() => scrollToSection('smooth'), 100),
+      window.setTimeout(() => {
+        const element = document.getElementById(id);
+        if (!element) return;
+        if (Math.abs(element.getBoundingClientRect().top) > 140) scrollToSection('auto');
+      }, 1200),
+    ];
+
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [location.hash]);
 
   return (

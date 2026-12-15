@@ -2,6 +2,7 @@ import React, { ErrorInfo, ReactNode } from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
+import { initAnalytics } from './lib/analytics'
 
 interface Props {
   children?: ReactNode;
@@ -33,6 +34,9 @@ class ErrorBoundary extends React.Component<Props, State> {
     return this.props.children;
   }
 }
+
+// Analytics stays dark until the visitor accepts analytics cookies.
+initAnalytics()
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

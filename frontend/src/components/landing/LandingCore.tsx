@@ -444,7 +444,7 @@ export function LandingCore() {
       </section>
 
       {/* AI EXECUTIVE TEAM */}
-      <section id="executive-team" className="py-24 bg-[#F4F7FF] border-t border-slate-100 px-6">
+      <section id="executive-team" className="scroll-mt-24 py-24 bg-[#F4F7FF] border-t border-slate-100 px-6">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-[40px] md:text-[56px] font-extrabold tracking-tight text-[#111827] mb-4 tracking-tight">Meet your AI executive team.</h2>
