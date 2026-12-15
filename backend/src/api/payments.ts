@@ -4,6 +4,7 @@ import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { requireAuth, AuthRequest } from '../middleware/auth';
 import { paymentLimiter } from '../middleware/rateLimiters';
+import { PlanCatalog } from '../services/PlanCatalog';
 
 const router = Router();
 router.use(requireAuth);
@@ -60,6 +61,7 @@ router.post('/create-subscription', async (req: AuthRequest, res: any) => {
       notes: {
         workspaceId: workspaceId,
         credits: planObj.credits,
+        planId: PlanCatalog.getPlan(planId).id,
         userId: req.user.id
       }
     });
@@ -121,6 +123,47 @@ router.post('/verify-subscription', async (req: AuthRequest, res: any) => {
     if (rpcError) {
       const { data: ws } = await client.from('workspaces').select('credits').eq('id', workspaceId).single();
       if (ws) await client.from('workspaces').update({ credits: (ws.credits || 0) + creditsToAdd }).eq('id', workspaceId);
+    }
+
+    // Record the plan that was paid for. Kept inside its own try/catch so a
+    // failure here never undoes the credit grant above.
+    const planId = sub.notes?.planId as string | undefined;
+    if (planId) {
+      try {
+        const plan = PlanCatalog.getPlan(planId);
+        const periodStart = new Date();
+        const periodEnd = new Date(periodStart.getFullYear(), periodStart.getMonth() + 1, periodStart.getDate());
+        const { data: existing } = await client
+          .from('subscriptions')
+          .select('id')
+          .eq('workspace_id', workspaceId)
+          .in('status', ['ACTIVE', 'TRIAL', 'PAST_DUE'])
+          .maybeSingle();
+
+        if (existing?.id) {
+          await client
+            .from('subscriptions')
+            .update({
+              plan_id: plan.id,
+              status: 'ACTIVE',
+              current_period_start: periodStart.toISOString(),
+              current_period_end: periodEnd.toISOString(),
+              cancel_at_period_end: false
+            })
+            .eq('id', existing.id);
+        } else {
+          await client.from('subscriptions').insert({
+            workspace_id: workspaceId,
+            plan_id: plan.id,
+            status: 'ACTIVE',
+            current_period_start: periodStart.toISOString(),
+            current_period_end: periodEnd.toISOString(),
+            cancel_at_period_end: false
+          });
+        }
+      } catch (planError) {
+        console.error('[Payments] Plan activation failed:', planError);
+      }
     }
 
     return res.json({ success: true, message: 'Subscription verified and credits added.' });
