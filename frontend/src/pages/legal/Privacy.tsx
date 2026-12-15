@@ -33,7 +33,7 @@ export default function Privacy() {
               <li><strong>Account Credentials:</strong> Email address, name, and profile information provided via Google OAuth or email signup.</li>
               <li><strong>Company & Business Context:</strong> Workspace configuration, company descriptions, target customer personas, business goals, and CRM records you choose to input into the platform.</li>
               <li><strong>Billing Information:</strong> Payment transactions are handled directly through our PCI-DSS compliant partner, <strong>Razorpay</strong>. We do not process or store sensitive payment card numbers on our infrastructure.</li>
-              <li><strong>Technical Usage & Analytics:</strong> Aggregated, anonymized telemetry, session duration, and device information via Google Analytics (GA4) to improve system stability.</li>
+              <li><strong>Technical Usage & Analytics:</strong> Aggregated, anonymized telemetry, session duration, and device information via Vercel Web Analytics and Apollo.io to improve system stability. Cookies for these are covered by our cookie notice, and you can clear your consent choice at any time by clearing this site's local storage.</li>
             </ul>
           </section>
 
