@@ -1,11 +1,15 @@
 import { LogoIcon } from '@/components/ui/LogoIcon';
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { ChevronDown, Menu, X, Terminal, Briefcase, Settings, TrendingUp, PieChart, Shield, Zap, Database, Activity, Target } from 'lucide-react';
 
 export function LandingNav() {
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  // On /pricing the landing sections are not on the page, so section links must
+  // go back to the landing page instead of pointing at a missing anchor.
+  const sectionHref = (id: string) => (pathname === '/' ? `#${id}` : `/#${id}`);
   const ctaDest = user ? "/dashboard" : "/login";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -44,7 +48,7 @@ export function LandingNav() {
                       { icon: Terminal, color: "text-white", bg: "bg-slate-700", title: "CTO", desc: "Technology and systems." },
                       { icon: PieChart, color: "text-emerald-400", bg: "bg-emerald-500/10", title: "CFO", desc: "Financial health and cost context." },
                     ].map((item, i) => (
-                      <a href="#executive-team" key={i} className="flex items-start gap-4 p-2 -m-2 rounded-xl hover:bg-slate-50 transition-colors">
+                      <a href={sectionHref('executive-team')} key={i} className="flex items-start gap-4 p-2 -m-2 rounded-xl hover:bg-slate-50 transition-colors">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${item.bg} ${item.color}`}>
                           <item.icon className="w-4 h-4" />
                         </div>
@@ -60,21 +64,21 @@ export function LandingNav() {
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-widest text-[#6B7280] mb-4">Operating System</h3>
                     <div className="grid grid-cols-2 gap-4">
-                      <a href="#company-brain" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Company Brain</a>
-                      <a href="#business-outcome" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Business Outcome Engine</a>
-                      <a href="#executive-team" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">AI Workforce</a>
-                      <a href="#control-center" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Founder Control Center</a>
-                      <a href="#verification" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Outcome Verification</a>
-                      <a href="#how-it-works" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Autonomous Loop</a>
+                      <a href={sectionHref('company-brain')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Company Brain</a>
+                      <a href={sectionHref('business-outcome')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Business Outcome Engine</a>
+                      <a href={sectionHref('executive-team')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">AI Workforce</a>
+                      <a href={sectionHref('control-center')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Founder Control Center</a>
+                      <a href={sectionHref('verification')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Outcome Verification</a>
+                      <a href={sectionHref('how-it-works')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Autonomous Loop</a>
                     </div>
                   </div>
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-widest text-[#6B7280] mb-4">Execution</h3>
                     <div className="grid grid-cols-2 gap-4">
-                      <a href="#connections" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Connections</a>
-                      <a href="#trust" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Authorized Actions</a>
-                      <a href="#activity" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Execution History</a>
-                      <a href="#activity" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Activity Timeline</a>
+                      <a href={sectionHref('connections')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Connections</a>
+                      <a href={sectionHref('trust')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Authorized Actions</a>
+                      <a href={sectionHref('activity')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Execution History</a>
+                      <a href={sectionHref('activity')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Activity Timeline</a>
                     </div>
                   </div>
                 </div>
@@ -133,7 +137,7 @@ export function LandingNav() {
                   <span className="text-sm font-medium text-[#4B5563]">Approvals</span>
                   <span className="text-sm font-medium text-[#4B5563]">Verification</span>
                 </div>
-                <a href="#enterprise" className="block w-full text-center bg-[#0057FF] hover:bg-[#004DE6] hover:text-white text-white text-sm font-bold py-2 rounded-lg transition-colors">Explore Enterprise</a>
+                <a href={sectionHref('enterprise')} className="block w-full text-center bg-[#0057FF] hover:bg-[#004DE6] hover:text-white text-white text-sm font-bold py-2 rounded-lg transition-colors">Explore Enterprise</a>
               </div>
             </div>
           </div>
@@ -147,18 +151,18 @@ export function LandingNav() {
             <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[300px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-out translate-y-2 group-hover:translate-y-0">
               <div className="bg-white border border-slate-100 rounded-2xl shadow-2xl p-6">
                 <div className="space-y-3">
-                  <a href="#how-it-works" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">How It Works</a>
-                  <a href="#executive-team" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">AI Executive Team</a>
-                  <a href="#business-outcome" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Business Outcomes</a>
-                  <a href="#trust" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Trust & Security</a>
-                  <a href="#pricing" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Pricing</a>
-                  <a href="#faq" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">FAQ</a>
+                  <a href={sectionHref('how-it-works')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">How It Works</a>
+                  <a href={sectionHref('executive-team')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">AI Executive Team</a>
+                  <a href={sectionHref('business-outcome')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Business Outcomes</a>
+                  <a href={sectionHref('trust')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Trust & Security</a>
+                  <a href={sectionHref('pricing')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Pricing</a>
+                  <a href={sectionHref('faq')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">FAQ</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <a href="#pricing" className="px-4 py-2 text-sm font-medium text-[#4B5563] hover:text-[#111827] transition-colors rounded-lg hover:bg-slate-50">Pricing</a>
+          <Link to="/pricing" className="px-4 py-2 text-sm font-medium text-[#4B5563] hover:text-[#111827] transition-colors rounded-lg hover:bg-slate-50">Pricing</Link>
         </nav>
 
         {/* Desktop Auth */}
@@ -178,11 +182,11 @@ export function LandingNav() {
         <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-slate-100 p-6 max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col space-y-4">
             <div className="text-xs font-bold text-[#6B7280] uppercase tracking-widest">Navigation</div>
-            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">How It Works</a>
-            <a href="#executive-team" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Executives</a>
-            <a href="#trust" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Trust & Security</a>
-            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Pricing</a>
-            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">FAQ</a>
+            <a href={sectionHref('how-it-works')} onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">How It Works</a>
+            <a href={sectionHref('executive-team')} onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Executives</a>
+            <a href={sectionHref('trust')} onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Trust & Security</a>
+            <Link to="/pricing" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Pricing</Link>
+            <a href={sectionHref('faq')} onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">FAQ</a>
             
             <div className="h-px w-full bg-[#0057FF] my-4" />
             

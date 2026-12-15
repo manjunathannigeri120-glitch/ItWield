@@ -126,18 +126,18 @@ export function LandingFAQ() {
                 <li><a href="#executive-team" className="hover:text-[#0057FF] transition-colors">AI Workforce</a></li>
                 <li><a href="#control-center" className="hover:text-[#0057FF] transition-colors">Founder Control Center</a></li>
                 <li><a href="#connections" className="hover:text-[#0057FF] transition-colors">Connections</a></li>
-                <li><a href="#pricing" className="hover:text-[#0057FF] transition-colors">Pricing</a></li>
+                <li><Link to="/pricing" className="hover:text-[#0057FF] transition-colors">Pricing</Link></li>
               </ul>
             </div>
 
             <div>
               <h4 className="text-[#111827] font-bold mb-4">SOLUTIONS</h4>
               <ul className="space-y-3 text-sm text-[#4B5563]">
-                <li><a href="#features" className="hover:text-[#0057FF] transition-colors">Customer Growth</a></li>
-                <li><a href="#features" className="hover:text-[#0057FF] transition-colors">Operations</a></li>
-                <li><a href="#features" className="hover:text-[#0057FF] transition-colors">Technology</a></li>
-                <li><a href="#features" className="hover:text-[#0057FF] transition-colors">Finance</a></li>
-                <li><a href="#features" className="hover:text-[#0057FF] transition-colors">Business Goals</a></li>
+                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Customer Growth</a></li>
+                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Operations</a></li>
+                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Technology</a></li>
+                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Finance</a></li>
+                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Business Goals</a></li>
               </ul>
             </div>
 
@@ -147,7 +147,7 @@ export function LandingFAQ() {
                 <li><a href="#how-it-works" className="hover:text-[#0057FF] transition-colors">How It Works</a></li>
                 <li><a href="#trust" className="hover:text-[#0057FF] transition-colors">Trust & Security</a></li>
                 <li><a href="#faq" className="hover:text-[#0057FF] transition-colors">FAQ</a></li>
-                <li><a href="#pricing" className="hover:text-[#0057FF] transition-colors">Pricing</a></li>
+                <li><Link to="/pricing" className="hover:text-[#0057FF] transition-colors">Pricing</Link></li>
               </ul>
             </div>
 
