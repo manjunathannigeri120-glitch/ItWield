@@ -177,8 +177,8 @@ export function LandingCore() {
             </div>
             
             <div className="hidden md:flex items-center space-x-2 px-4 border-l border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] ml-4">
-              <button onClick={() => setActiveStep(Math.max(0, activeStep - 1))} className="p-2 text-[#4B5563] hover:text-[#0057FF] transition-colors"><ChevronLeft className="w-5 h-5" /></button>
-              <button onClick={() => setActiveStep(Math.min(5, activeStep + 1))} className="p-2 text-[#4B5563] hover:text-[#0057FF] transition-colors"><ChevronRight className="w-5 h-5" /></button>
+              <button onClick={() => setActiveStep(Math.max(0, activeStep - 1))} aria-label="Previous step" className="p-2 text-[#4B5563] hover:text-[#0057FF] transition-colors"><ChevronLeft className="w-5 h-5" /></button>
+              <button onClick={() => setActiveStep(Math.min(5, activeStep + 1))} aria-label="Next step" className="p-2 text-[#4B5563] hover:text-[#0057FF] transition-colors"><ChevronRight className="w-5 h-5" /></button>
             </div>
           </div>
           
