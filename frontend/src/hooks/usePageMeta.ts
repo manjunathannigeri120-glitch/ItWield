@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { trackPageView } from '@/lib/analytics';
 
 export const SITE_URL = 'https://www.itwield.com';
 
@@ -27,5 +28,7 @@ export function usePageMeta({ title, description, path }: { title: string; descr
     setTag('meta[name="twitter:title"]', { name: 'twitter:title', content: title });
     setTag('meta[name="twitter:description"]', { name: 'twitter:description', content: description });
     setTag('link[rel="canonical"]', { rel: 'canonical', href: canonical });
+    // Client-side route changes would otherwise never reach analytics.
+    trackPageView(canonical);
   }, [title, description, path]);
 }
