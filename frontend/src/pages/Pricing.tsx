@@ -1,6 +1,7 @@
 import { LandingNav } from '@/components/landing/LandingNav';
 import { LandingPricing } from '@/components/landing/LandingPricing';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { LandingFooter } from '@/components/landing/LandingFooter';
 
 /**
  * /pricing renders the same pricing section as the landing page, so the two
@@ -20,6 +21,7 @@ export function Pricing() {
         <h1 className="sr-only">Pricing — every ItWield plan side by side</h1>
         <LandingPricing />
       </main>
+      <LandingFooter />
     </div>
   );
 }
