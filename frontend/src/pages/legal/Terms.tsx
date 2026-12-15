@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import { LogoIcon } from '@/components/ui/LogoIcon';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function Terms() {
+  usePageMeta({
+    path: '/terms',
+    title: 'Terms and Conditions — ItWield',
+    description: 'The terms that govern use of ItWield: accounts, subscriptions and compute credits, payment processing, acceptable use and liability.',
+  });
+
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-2xl shadow-sm border border-slate-200 text-slate-700">

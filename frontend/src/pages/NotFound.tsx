@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { AlertCircle } from 'lucide-react';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export function NotFound() {
+  usePageMeta({
+    title: 'Page not found — ItWield',
+    description: 'This page does not exist. Start again from itwield.com.',
+  });
+
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
       <div className="max-w-md w-full text-center space-y-6">

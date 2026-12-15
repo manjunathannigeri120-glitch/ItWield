@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { Loader2 } from 'lucide-react';
 import { LogoIcon } from '@/components/ui/LogoIcon';
 import { getDeviceId } from '@/lib/device';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'signup' }) {
   const [email, setEmail] = useState('');
@@ -23,6 +24,13 @@ export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'si
   const [otp, setOtp] = useState('');
   
   const { user } = useAuth();
+
+  usePageMeta({
+    title: isSignup ? 'Create your ItWield account' : 'Sign in — ItWield',
+    description: isSignup
+      ? 'Create a free ItWield account and start operating your business with an AI executive team.'
+      : 'Sign in to your ItWield AI workspace.',
+  });
 
   if (user) {
     return <Navigate to="/dashboard" replace />;

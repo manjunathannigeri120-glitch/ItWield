@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import { LogoIcon } from '@/components/ui/LogoIcon';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function Privacy() {
+  usePageMeta({
+    path: '/privacy',
+    title: 'Privacy Policy — ItWield',
+    description: 'How ItWield collects, processes and protects account, company and AI context data, which processors we use, and how to export or delete your data.',
+  });
+
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-2xl shadow-sm border border-slate-200 text-slate-700">
