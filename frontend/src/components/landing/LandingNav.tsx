@@ -1,15 +1,12 @@
 import { LogoIcon } from '@/components/ui/LogoIcon';
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { SectionLink } from '@/components/landing/SectionLink';
 import { useAuth } from '@/hooks/useAuth';
 import { ChevronDown, Menu, X, Terminal, Briefcase, Settings, TrendingUp, PieChart, Shield, Zap, Database, Activity, Target } from 'lucide-react';
 
 export function LandingNav() {
   const { user } = useAuth();
-  const { pathname } = useLocation();
-  // On /pricing the landing sections are not on the page, so section links must
-  // go back to the landing page instead of pointing at a missing anchor.
-  const sectionHref = (id: string) => (pathname === '/' ? `#${id}` : `/#${id}`);
   const ctaDest = user ? "/dashboard" : "/login";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -48,7 +45,7 @@ export function LandingNav() {
                       { icon: Terminal, color: "text-white", bg: "bg-slate-700", title: "CTO", desc: "Technology and systems." },
                       { icon: PieChart, color: "text-emerald-400", bg: "bg-emerald-500/10", title: "CFO", desc: "Financial health and cost context." },
                     ].map((item, i) => (
-                      <a href={sectionHref('executive-team')} key={i} className="flex items-start gap-4 p-2 -m-2 rounded-xl hover:bg-slate-50 transition-colors">
+                      <SectionLink id="executive-team" key={i} className="flex items-start gap-4 p-2 -m-2 rounded-xl hover:bg-slate-50 transition-colors">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${item.bg} ${item.color}`}>
                           <item.icon className="w-4 h-4" />
                         </div>
@@ -56,7 +53,7 @@ export function LandingNav() {
                           <div className="text-sm font-bold text-[#111827]">{item.title}</div>
                           <div className="text-xs text-[#6B7280]">{item.desc}</div>
                         </div>
-                      </a>
+                      </SectionLink>
                     ))}
                   </div>
                 </div>
@@ -64,21 +61,21 @@ export function LandingNav() {
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-widest text-[#6B7280] mb-4">Operating System</h3>
                     <div className="grid grid-cols-2 gap-4">
-                      <a href={sectionHref('company-brain')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Company Brain</a>
-                      <a href={sectionHref('business-outcome')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Business Outcome Engine</a>
-                      <a href={sectionHref('executive-team')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">AI Workforce</a>
-                      <a href={sectionHref('control-center')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Founder Control Center</a>
-                      <a href={sectionHref('verification')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Outcome Verification</a>
-                      <a href={sectionHref('how-it-works')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Autonomous Loop</a>
+                      <SectionLink id="company-brain" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Company Brain</SectionLink>
+                      <SectionLink id="business-outcome" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Business Outcome Engine</SectionLink>
+                      <SectionLink id="executive-team" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">AI Workforce</SectionLink>
+                      <SectionLink id="control-center" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Founder Control Center</SectionLink>
+                      <SectionLink id="verification" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Outcome Verification</SectionLink>
+                      <SectionLink id="how-it-works" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Autonomous Loop</SectionLink>
                     </div>
                   </div>
                   <div>
                     <h3 className="text-xs font-bold uppercase tracking-widest text-[#6B7280] mb-4">Execution</h3>
                     <div className="grid grid-cols-2 gap-4">
-                      <a href={sectionHref('connections')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Connections</a>
-                      <a href={sectionHref('trust')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Authorized Actions</a>
-                      <a href={sectionHref('activity')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Execution History</a>
-                      <a href={sectionHref('activity')} className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Activity Timeline</a>
+                      <SectionLink id="connections" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Connections</SectionLink>
+                      <SectionLink id="trust" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Authorized Actions</SectionLink>
+                      <SectionLink id="activity" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Execution History</SectionLink>
+                      <SectionLink id="activity" className="text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Activity Timeline</SectionLink>
                     </div>
                   </div>
                 </div>
@@ -137,7 +134,7 @@ export function LandingNav() {
                   <span className="text-sm font-medium text-[#4B5563]">Approvals</span>
                   <span className="text-sm font-medium text-[#4B5563]">Verification</span>
                 </div>
-                <a href={sectionHref('enterprise')} className="block w-full text-center bg-[#0057FF] hover:bg-[#004DE6] hover:text-white text-white text-sm font-bold py-2 rounded-lg transition-colors">Explore Enterprise</a>
+                <SectionLink id="enterprise" className="block w-full text-center bg-[#0057FF] hover:bg-[#004DE6] hover:text-white text-white text-sm font-bold py-2 rounded-lg transition-colors">Explore Enterprise</SectionLink>
               </div>
             </div>
           </div>
@@ -151,12 +148,12 @@ export function LandingNav() {
             <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[300px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 ease-out translate-y-2 group-hover:translate-y-0">
               <div className="bg-white border border-slate-100 rounded-2xl shadow-2xl p-6">
                 <div className="space-y-3">
-                  <a href={sectionHref('how-it-works')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">How It Works</a>
-                  <a href={sectionHref('executive-team')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">AI Executive Team</a>
-                  <a href={sectionHref('business-outcome')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Business Outcomes</a>
-                  <a href={sectionHref('trust')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Trust & Security</a>
-                  <a href={sectionHref('pricing')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Pricing</a>
-                  <a href={sectionHref('faq')} className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">FAQ</a>
+                  <SectionLink id="how-it-works" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">How It Works</SectionLink>
+                  <SectionLink id="executive-team" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">AI Executive Team</SectionLink>
+                  <SectionLink id="business-outcome" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Business Outcomes</SectionLink>
+                  <SectionLink id="trust" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Trust & Security</SectionLink>
+                  <SectionLink id="pricing" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">Pricing</SectionLink>
+                  <SectionLink id="faq" className="block text-sm font-medium text-[#4B5563] hover:text-[#0057FF]">FAQ</SectionLink>
                 </div>
               </div>
             </div>
@@ -187,11 +184,11 @@ export function LandingNav() {
         <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-slate-100 p-6 max-h-[80vh] overflow-y-auto">
           <div className="flex flex-col space-y-4">
             <div className="text-xs font-bold text-[#6B7280] uppercase tracking-widest">Navigation</div>
-            <a href={sectionHref('how-it-works')} onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">How It Works</a>
-            <a href={sectionHref('executive-team')} onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Executives</a>
-            <a href={sectionHref('trust')} onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Trust & Security</a>
+            <SectionLink id="how-it-works" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">How It Works</SectionLink>
+            <SectionLink id="executive-team" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Executives</SectionLink>
+            <SectionLink id="trust" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Trust & Security</SectionLink>
             <Link to="/pricing" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">Pricing</Link>
-            <a href={sectionHref('faq')} onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">FAQ</a>
+            <SectionLink id="faq" onClick={() => setMobileMenuOpen(false)} className="text-lg font-semibold text-[#111827]">FAQ</SectionLink>
             
             <div className="h-px w-full bg-[#0057FF] my-4" />
             

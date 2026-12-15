@@ -1,5 +1,6 @@
 import { LogoIcon } from '@/components/ui/LogoIcon';
 import { Link } from 'react-router-dom';
+import { SectionLink } from '@/components/landing/SectionLink';
 
 export function LandingFooter() {
   return (
@@ -20,12 +21,12 @@ export function LandingFooter() {
             <div>
               <h3 className="text-[#111827] font-bold mb-4">Product</h3>
               <ul className="space-y-3 text-sm text-[#4B5563]">
-                <li><a href="#executive-team" className="hover:text-[#0057FF] transition-colors">AI Executives</a></li>
-                <li><a href="#company-brain" className="hover:text-[#0057FF] transition-colors">Company Brain</a></li>
-                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Business Outcomes</a></li>
-                <li><a href="#executive-team" className="hover:text-[#0057FF] transition-colors">AI Workforce</a></li>
-                <li><a href="#control-center" className="hover:text-[#0057FF] transition-colors">Founder Control Center</a></li>
-                <li><a href="#connections" className="hover:text-[#0057FF] transition-colors">Connections</a></li>
+                <li><SectionLink id="executive-team" className="hover:text-[#0057FF] transition-colors">AI Executives</SectionLink></li>
+                <li><SectionLink id="company-brain" className="hover:text-[#0057FF] transition-colors">Company Brain</SectionLink></li>
+                <li><SectionLink id="business-outcome" className="hover:text-[#0057FF] transition-colors">Business Outcomes</SectionLink></li>
+                <li><SectionLink id="executive-team" className="hover:text-[#0057FF] transition-colors">AI Workforce</SectionLink></li>
+                <li><SectionLink id="control-center" className="hover:text-[#0057FF] transition-colors">Founder Control Center</SectionLink></li>
+                <li><SectionLink id="connections" className="hover:text-[#0057FF] transition-colors">Connections</SectionLink></li>
                 <li><Link to="/pricing" className="hover:text-[#0057FF] transition-colors">Pricing</Link></li>
               </ul>
             </div>
@@ -33,20 +34,20 @@ export function LandingFooter() {
             <div>
               <h4 className="text-[#111827] font-bold mb-4">SOLUTIONS</h4>
               <ul className="space-y-3 text-sm text-[#4B5563]">
-                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Customer Growth</a></li>
-                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Operations</a></li>
-                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Technology</a></li>
-                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Finance</a></li>
-                <li><a href="#business-outcome" className="hover:text-[#0057FF] transition-colors">Business Goals</a></li>
+                <li><SectionLink id="business-outcome" className="hover:text-[#0057FF] transition-colors">Customer Growth</SectionLink></li>
+                <li><SectionLink id="how-it-works" className="hover:text-[#0057FF] transition-colors">Operations</SectionLink></li>
+                <li><SectionLink id="connections" className="hover:text-[#0057FF] transition-colors">Technology</SectionLink></li>
+                <li><SectionLink id="executive-team" className="hover:text-[#0057FF] transition-colors">Finance</SectionLink></li>
+                <li><SectionLink id="control-center" className="hover:text-[#0057FF] transition-colors">Business Goals</SectionLink></li>
               </ul>
             </div>
 
             <div>
               <h4 className="text-[#111827] font-bold mb-4">RESOURCES</h4>
               <ul className="space-y-3 text-sm text-[#4B5563]">
-                <li><a href="#how-it-works" className="hover:text-[#0057FF] transition-colors">How It Works</a></li>
-                <li><a href="#trust" className="hover:text-[#0057FF] transition-colors">Trust & Security</a></li>
-                <li><a href="#faq" className="hover:text-[#0057FF] transition-colors">FAQ</a></li>
+                <li><SectionLink id="how-it-works" className="hover:text-[#0057FF] transition-colors">How It Works</SectionLink></li>
+                <li><SectionLink id="trust" className="hover:text-[#0057FF] transition-colors">Trust & Security</SectionLink></li>
+                <li><SectionLink id="faq" className="hover:text-[#0057FF] transition-colors">FAQ</SectionLink></li>
                 <li><Link to="/pricing" className="hover:text-[#0057FF] transition-colors">Pricing</Link></li>
               </ul>
             </div>
