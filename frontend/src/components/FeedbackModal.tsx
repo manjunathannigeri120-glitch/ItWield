@@ -45,6 +45,7 @@ export function FeedbackModal() {
         onClick={() => setOpen(true)}
         className="fixed bottom-4 right-4 bg-indigo-600 text-white rounded-full p-3 shadow-lg hover:bg-indigo-700 transition-all flex items-center justify-center"
         title="Report a problem or send feedback"
+        aria-label="Report a problem or send feedback"
       >
         <MessageSquare className="w-5 h-5" />
       </button>
@@ -54,7 +55,7 @@ export function FeedbackModal() {
           <div className="bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden">
             <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
               <h3 className="font-bold text-lg text-slate-900">Send Feedback</h3>
-              <button onClick={() => setOpen(false)} className="text-slate-500 hover:text-slate-900"><X className="w-5 h-5" /></button>
+              <button onClick={() => setOpen(false)} aria-label="Close feedback form" className="text-slate-500 hover:text-slate-900"><X className="w-5 h-5" /></button>
             </div>
             
             {done ? (

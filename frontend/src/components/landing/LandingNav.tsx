@@ -172,7 +172,12 @@ export function LandingNav() {
         </div>
 
         {/* Mobile Toggle */}
-        <button className="lg:hidden text-[#4B5563] hover:text-[#111827] p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+        <button
+          className="lg:hidden text-[#4B5563] hover:text-[#111827] p-2"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+        >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>

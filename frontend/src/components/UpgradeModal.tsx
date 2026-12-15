@@ -120,7 +120,10 @@ export function UpgradeModal() {
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 
                 {/* Solo */}
-                <div className="border rounded-xl p-6 flex flex-col bg-background/50 hover:border-primary/50 transition-colors">
+                <div className="border-2 border-primary rounded-xl p-6 flex flex-col bg-primary/5 relative">
+                  <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground text-[10px] uppercase tracking-wider font-bold px-3 py-1 rounded-full">
+                    Popular
+                  </div>
                   <h3 className="font-bold text-lg mb-1">Solo Builder</h3>
                   <div className="text-3xl font-bold mb-4">$49<span className="text-sm font-normal text-muted-foreground">/mo</span></div>
                   <p className="text-sm text-muted-foreground mb-6">For single founders starting automation.</p>
@@ -137,10 +140,7 @@ export function UpgradeModal() {
                 </div>
 
                 {/* Pro */}
-                <div className="border-2 border-primary rounded-xl p-6 flex flex-col bg-primary/5 relative">
-                  <div className="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 bg-primary text-primary-foreground text-[10px] uppercase tracking-wider font-bold px-3 py-1 rounded-full">
-                    Popular
-                  </div>
+                <div className="border rounded-xl p-6 flex flex-col bg-background/50 hover:border-primary/50 transition-colors">
                   <h3 className="font-bold text-lg mb-1">Professional</h3>
                   <div className="text-3xl font-bold mb-4">$199<span className="text-sm font-normal text-muted-foreground">/mo</span></div>
                   <p className="text-sm text-muted-foreground mb-6">For teams automating standard processes.</p>
