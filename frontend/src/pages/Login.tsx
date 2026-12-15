@@ -10,6 +10,35 @@ import { LogoIcon } from '@/components/ui/LogoIcon';
 import { getDeviceId } from '@/lib/device';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
+/**
+ * Turns Supabase's raw auth errors into plain wording. Unknown errors keep the
+ * backend text so nothing is hidden if the cause is something else.
+ */
+function friendlyAuthError(raw: string, isSignup: boolean) {
+  const message = (raw || '').toLowerCase();
+
+  if (message.includes('invalid login credentials') || message.includes('invalid credentials') || message.includes('invalid_grant')) {
+    return "That email and password don't match. Try again.";
+  }
+  if (message.includes('already registered') || message.includes('already exists')) {
+    return 'An account with that email already exists. Sign in instead.';
+  }
+  if (message.includes('password should be at least') || message.includes('password is too short')) {
+    return 'Use a password with at least 6 characters.';
+  }
+  if (message.includes('rate limit') || message.includes('too many')) {
+    return 'Too many attempts. Wait a minute and try again.';
+  }
+  if (message.includes('failed to fetch') || message.includes('network')) {
+    return "We couldn't reach the server. Check your connection and try again.";
+  }
+  if (message.includes('unable to validate email') || message.includes('invalid email')) {
+    return "That email address doesn't look right. Check it and try again.";
+  }
+
+  return raw || (isSignup ? 'We could not create your account. Try again.' : 'We could not sign you in. Try again.');
+}
+
 export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'signup' }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -154,7 +183,7 @@ export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'si
       if (err?.message === 'Email not confirmed') {
         setError('Please check your email inbox and click the verification link before logging in.');
       } else {
-        setError(err?.message || 'Authentication failed. Please check your credentials.');
+        setError(friendlyAuthError(String(err?.message || ''), isSignup));
       }
     } finally {
       setLoading(false);
@@ -172,8 +201,15 @@ export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'si
           <CardContent>
             <form onSubmit={handleVerifyReset} className="space-y-4">
               <div className="space-y-2">
+                <label htmlFor="reset-code" className="sr-only">
+                  Verification code
+                </label>
                 <Input
+                  id="reset-code"
+                  name="one-time-code"
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
                   placeholder="6-digit code"
                   maxLength={6}
                   minLength={6}
@@ -216,8 +252,15 @@ export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'si
           <CardContent>
             <form onSubmit={handleResetPassword} className="space-y-4">
               <div className="space-y-2">
+                <label htmlFor="reset-email" className="sr-only">
+                  Email
+                </label>
                 <Input
+                  id="reset-email"
+                  name="email"
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   placeholder="name@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -289,9 +332,18 @@ export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'si
           <form onSubmit={handleAuth} className="space-y-4">
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider block mb-1">Email</label>
+                <label
+                  htmlFor="auth-email"
+                  className="text-xs font-semibold text-slate-700 uppercase tracking-wider block mb-1"
+                >
+                  Email
+                </label>
                 <Input
+                  id="auth-email"
+                  name="email"
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
                   placeholder="name@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -301,7 +353,12 @@ export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'si
               </div>
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider block">Password</label>
+                  <label
+                    htmlFor="auth-password"
+                    className="text-xs font-semibold text-slate-700 uppercase tracking-wider block"
+                  >
+                    Password
+                  </label>
                   {!isSignup && (
                     <button
                       type="button"
@@ -313,7 +370,10 @@ export function Login({ initialMode = 'signin' }: { initialMode?: 'signin' | 'si
                   )}
                 </div>
                 <Input
+                  id="auth-password"
+                  name="password"
                   type="password"
+                  autoComplete={isSignup ? 'new-password' : 'current-password'}
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
