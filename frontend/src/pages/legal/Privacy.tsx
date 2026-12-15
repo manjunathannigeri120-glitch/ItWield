@@ -30,7 +30,7 @@ export default function Privacy() {
           <section className="space-y-3">
             <h2 className="text-lg font-bold text-slate-900">1. Commitment to Privacy</h2>
             <p>
-              At <strong>ItWield</strong> ("we", "us", "our"), accessible via <a href="https://itwield.com" className="text-blue-600 underline">https://itwield.com</a>, the privacy and security of our users' personal and business data is paramount. This Privacy Policy explains our practices regarding data collection, processing, AI context boundaries, and user rights.
+              At <strong>ItWield</strong> ("we", "us", "our"), accessible via <a href="https://www.itwield.com" className="text-blue-600 underline">https://www.itwield.com</a>, the privacy and security of our users' personal and business data is paramount. This Privacy Policy explains our practices regarding data collection, processing, AI context boundaries, and user rights.
             </p>
           </section>
 

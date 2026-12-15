@@ -30,7 +30,7 @@ export default function Terms() {
           <section className="space-y-3">
             <h2 className="text-lg font-bold text-slate-900">1. Acceptance of Terms & Services</h2>
             <p>
-              By accessing, browsing, or using <strong>ItWield</strong> (accessible at <a href="https://itwield.com" className="text-blue-600 underline">https://itwield.com</a>) and all associated AI agents, services, APIs, and software ("Service"), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you must discontinue use immediately.
+              By accessing, browsing, or using <strong>ItWield</strong> (accessible at <a href="https://www.itwield.com" className="text-blue-600 underline">https://www.itwield.com</a>) and all associated AI agents, services, APIs, and software ("Service"), you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you must discontinue use immediately.
             </p>
           </section>
 
